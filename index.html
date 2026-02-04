@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MagSense</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MagSense</h1>
+      <p class="subtitle">Raw Magnetometer</p>
+    </header>
+
+    <div class="status-bar">
+      <span id="status" class="status offline">● Offline</span>
+      <span id="rate">0 Hz</span>
+    </div>
+
+    <div class="readings">
+      <div class="reading-card">
+        <span class="axis x">X</span>
+        <span id="x-val" class="value">—</span>
+        <span class="unit">μT</span>
+      </div>
+      <div class="reading-card">
+        <span class="axis y">Y</span>
+        <span id="y-val" class="value">—</span>
+        <span class="unit">μT</span>
+      </div>
+      <div class="reading-card">
+        <span class="axis z">Z</span>
+        <span id="z-val" class="value">—</span>
+        <span class="unit">μT</span>
+      </div>
+      <div class="reading-card magnitude">
+        <span class="axis mag">|B|</span>
+        <span id="mag-val" class="value">—</span>
+        <span class="unit">μT</span>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="chart"></canvas>
+    </div>
+
+    <div class="controls">
+      <label>
+        <span>Moving Average Window</span>
+        <div class="slider-row">
+          <input type="range" id="window-size" min="1" max="500" value="50">
+          <span id="window-val" class="slider-value">50</span>
+        </div>
+      </label>
+      
+      <label>
+        <span>History Length</span>
+        <div class="slider-row">
+          <input type="range" id="history-size" min="100" max="2000" value="500">
+          <span id="history-val" class="slider-value">500</span>
+        </div>
+      </label>
+    </div>
+
+    <button id="start-btn" class="start-btn">Start Sensor</button>
+
+    <div id="error-msg" class="error hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
